@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Day 💘</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ff4d6d, #ff85a2);
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 5;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #ff2e63;
+}
+
+p {
+    font-size: 16px;
+    color: #444;
+    min-height: 90px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+#yes {
+    background: #ff2e63;
+    color: white;
+}
+
+#no {
+    position: fixed;
+    background: #ccc;
+    left: 60%;
+    top: 65%;
+}
+
+.heart {
+    position: absolute;
+    color: #ff2e63;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh); opacity:1;}
+    to {transform: translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Happy Valentine's Day 💘</h1>
+    <p id="text"></p>
+    <button id="yes" onclick="nextPage()">Yes 💖</button>
+</div>
+
+<button id="no" onmouseover="moveNo()">No 🙃</button>
+
+<script>
+
+/* TYPEWRITER EFFECT */
+const message = "I love u not for just today... I love u everyday, every hour, every minute, every moment.. I love uu 💖 Will u be my Valentine?";
+let i = 0;
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+/* Playful NO button */
+function moveNo() {
+    const no = document.getElementById("no");
+    no.style.left = Math.random() * (window.innerWidth - 140) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 70) + "px";
+}
+
+/* YES clicked */
+function nextPage() {
+    document.getElementById("no").style.display = "none";
+
+    document.getElementById("card").innerHTML = `
+        <h1>💖 You said YES 💖</h1>
+        <p id="secondText"></p>
+    `;
+
+    const secondMessage = "From the day u came to my life u made life better, made me smile and became the reason for me to be happy... And so if u let me, I will spend the rest of my life trying to do the same for uu too... I love uuu 💞";
+
+    let j = 0;
+    function typeSecond() {
+        if (j < secondMessage.length) {
+            document.getElementById("secondText").innerHTML += secondMessage.charAt(j);
+            j++;
+            setTimeout(typeSecond, 35);
+        }
+    }
+    typeSecond();
+}
+
+/* Soft floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+</script>
+
+</body>
+</html>
